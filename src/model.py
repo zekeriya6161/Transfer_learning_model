@@ -4,12 +4,12 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torchvision.models import ResNet18_Weights,resnet18
 
-class ResNetDetector(nn.Module):
-    def __init__(self,num_classes:int=3, fpn_channels:int=256, dropout:float=0.2, pretrained:bool=True)->None:
+class ResNetFPNDetector(nn.Module):
+    def __init__(self, num_classes: int = 3, fpn_channels: int = 256, dropout: float = 0.2, pretrained: bool = True) -> None:
         super().__init__()
-        self.num_classes=num_classes
-        weight=ResNet18_Weights.DEFAULT if pretrained else None
-        backbone=resnet18(weight=weight)
+        self.num_classes = num_classes
+        weights = ResNet18_Weights.DEFAULT if pretrained else None
+        backbone = resnet18(weights=weights)
 
         self.stem = nn.Sequential(backbone.conv1, backbone.bn1, backbone.relu, backbone.maxpool)
         self.layer1 = backbone.layer1  
