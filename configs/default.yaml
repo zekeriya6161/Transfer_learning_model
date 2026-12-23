@@ -1,0 +1,39 @@
+seed: 42
+
+data:
+  train_images: "data/train/images"
+  train_labels: "data/train/labels"
+  val_images: "data/test/images"
+  val_labels: "data/test/labels"
+  img_size: 512
+  batch_size: 32
+  num_workers: 4
+
+model:
+  num_classes: 3
+  fpn_channels: 256
+  dropout: 0.2
+  pretrained: true
+
+train:
+  epochs: 100
+  lr: 0.0001
+  eta_min: 0.000001
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  grad_clip: 10.0
+  grid_size: 64
+  eval_interval: 5
+  save_dir: "checkpoints"
+
+loss:
+  lambda_box: 7.5
+  lambda_obj: 2.5
+  lambda_cls: 1.0
+  focal_alpha: 0.75
+  focal_gamma: 2.0
+
+eval:
+  conf_thresh: 0.25
+  iou_thresh: 0.45
+  map_iou_thresh: 0.50
