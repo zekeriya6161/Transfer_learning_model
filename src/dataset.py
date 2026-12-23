@@ -1,5 +1,6 @@
-import os 
-from typing import List, Optional,Tuple
+Python
+import os
+from typing import List, Optional, Tuple
 
 import albumentations as A
 import cv2
@@ -7,28 +8,38 @@ import torch
 from albumentations.pytorch import ToTensorV2
 from torch.utils.data import Dataset
 
- 
-def build_transforms(img_size: int=512, is_train : bool=True ) ->A.Compose:
-    bbox_params=A.BboxParams( format="yolo", label_fields=["class_labels"], min_area=100, min_visibility=0.2,)
+
+def build_transforms(img_size: int = 512, is_train: bool = True) -> A.Compose:
+    """Eğitim ve doğrulama için Albumentations dönüşüm hattı oluşturur."""
+    bbox_params = A.BboxParams(
+        format="yolo",
+        label_fields=["class_labels"],
+        min_area=100,
+        min_visibility=0.2,
+    )
 
     if is_train:
-        return A.Compose([
-            A.Resize(img_size,img_size),
-            A.HorizontalFlip(p=0.5),
-            A.MotionBlur(p=0.3),
-            A.GaussianBlur(p=0.3),
-            A.ColorJitter(brightness=0.5,contrast=0.5,saturation=0.5,hue=0.1,p=0.3),
-            A.Normalize(mean=(0.485,0.456,0.406),std=(0.229,0,224,0.225),max_pixel_value=255.0),
+        return A.Compose(
+            [
+                A.Resize(img_size, img_size),
+                A.HorizontalFlip(p=0.5),
+                A.MotionBlur(p=0.3),
+                A.GaussianBlur(p=0.3),
+                A.ColorJitter(brightness=0.5, contrast=0.5, saturation=0.5, hue=0.1, p=0.3),
+                A.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225), max_pixel_value=255.0),
+                ToTensorV2(),
+            ],
+            bbox_params=bbox_params,
+        )
+
+    return A.Compose(
+        [
+            A.Resize(img_size, img_size),
+            A.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225), max_pixel_value=255.0),
             ToTensorV2(),
-        ],bbox_params=bbox_params,)
-
-    return A.Compose([
-        A.Resize(img_size,img_size),
-        A.Normalize(mean=(0.485,0.456,0.406),std=(0.229,0,224,0.225),max_pixel_value=255.0),
-        ToTensorV2(),
-        ],bbox_params=bbox_params,)
-
-
+        ],
+        bbox_params=bbox_params,
+    )
 
 
 
